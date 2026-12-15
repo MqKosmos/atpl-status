@@ -1,0 +1,31 @@
+# Sets Robin's ATPL mode from the phone (HTTP Shortcuts app -> workflow_dispatch). Keeps the repo at one commit.
+name: set-mode
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "studying, break, other or away"
+        required: true
+        type: choice
+        options: [studying, break, other, away]
+permissions:
+  contents: write
+concurrency:
+  group: set-mode
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write mode.json
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in studying|break|other|away) ;; *) echo "bad mode"; exit 1;; esac
+          SINCE=$(TZ=Europe/Berlin date +%Y-%m-%dT%H:%M:%S%z)
+          printf '{"mode":"%s","since":"%s","source":"phone"}' "$MODE" "$SINCE" > mode.json
+          git config user.name "MqKosmos"
+          git config user.email "MqKosmos@users.noreply.github.com"
+          git add mode.json
+          git commit -q --amend -m "ATPL status"
+          git push -q -f origin HEAD:main

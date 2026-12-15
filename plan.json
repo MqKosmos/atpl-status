@@ -1,0 +1,91 @@
+{
+  "course_end": "2027-05-17",
+  "block": {
+    "start": "09:00",
+    "hours": 2
+  },
+  "off_weekdays": [
+    "Wed",
+    "Sat"
+  ],
+  "overrides": {
+    "2026-12-23": "on",
+    "2026-12-25": "off",
+    "2026-12-30": "on",
+    "2027-01-01": "off"
+  },
+  "phases": [
+    {
+      "name": "P1 Module 2",
+      "module_id": 4184,
+      "start": "2026-12-16",
+      "end": "2027-01-10"
+    },
+    {
+      "name": "P2 Module 3",
+      "module_id": 4185,
+      "start": "2027-01-18",
+      "end": "2027-02-28"
+    },
+    {
+      "name": "P3 Module 4",
+      "module_id": 4186,
+      "start": "2027-03-08",
+      "end": "2027-04-18"
+    },
+    {
+      "name": "P4 LMS finals",
+      "module_id": null,
+      "start": "2027-04-26",
+      "end": "2027-05-16"
+    }
+  ],
+  "week_target_pages": 200,
+  "week_target_hours": 10,
+  "speed_pages_per_h": 28,
+  "db_times_are_utc": true,
+  "notes": "Edit overrides to swap days: \"YYYY-MM-DD\": \"on\" or \"off\". Phases skip the classroom weeks. page_show_from: sessions and week numbers before this time are not shown on Sophie's page. study_prompt_min/snooze_min/answer_timeout_min: break prompt on the laptop while mode is studying. day_plan: planned day shown on the page (sleep, meals). Medication time is private and never listed here. sport: planned window on study days (from/to), goal_per_week sessions of at least min_minutes; done sport comes from the ATPL menu (log.csv type sport, public).",
+  "page_show_from": "2026-12-15 16:45",
+  "study_prompt_min": 50,
+  "snooze_min": 15,
+  "answer_timeout_min": 5,
+  "day_plan": [
+    {
+      "label": "Schlafen",
+      "from": "23:00",
+      "to": "07:30",
+      "kind": "sleep"
+    },
+    {
+      "label": "Mittagessen",
+      "from": "12:30",
+      "to": "13:15",
+      "kind": "meal"
+    },
+    {
+      "label": "Abendessen",
+      "from": "18:30",
+      "to": "19:15",
+      "kind": "meal"
+    },
+    {
+      "label": "Abendtest",
+      "from": "19:15",
+      "to": "19:30",
+      "kind": "recap",
+      "days": "study"
+    }
+  ],
+  "sleep_goal": {
+    "lights_out": "23:00",
+    "hours_min": 7,
+    "hours_max": 9
+  },
+  "sport": {
+    "from": "15:00",
+    "to": "16:00",
+    "days": "study",
+    "goal_per_week": 3,
+    "min_minutes": 20
+  }
+}
