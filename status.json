@@ -1,0 +1,728 @@
+{
+ "generated": "2026-12-22T13:47:14+0100",
+ "date": "2026-12-22",
+ "weekday": "Tue",
+ "study_day": true,
+ "today": {
+  "pages": 0,
+  "minutes": 61,
+  "minutes_kind": "sessions"
+ },
+ "week_mon_sun": {
+  "pages": 74,
+  "target_pages": 194,
+  "hours": 2.3,
+  "target_hours": 10.0,
+  "days_at_least": 1,
+  "days_without_time": 0
+ },
+ "last_14_days": {
+  "pages": 275,
+  "hours": 10.4,
+  "pages_per_day": 19.6,
+  "pages_per_study_day": 65.5,
+  "study_days": 4,
+  "forecast_ready": false,
+  "forecast_rate": 51.5
+ },
+ "active_streak_days": 3,
+ "idle_days": 0,
+ "status": {
+  "phase_today": "P1 Module 2",
+  "working_on": "P1 Module 2",
+  "pages_left": 496,
+  "study_days_left_in_phase": 14,
+  "pages_per_study_day_needed": 35.4,
+  "pages_vs_plan": 51,
+  "study_days_vs_plan": 2.2,
+  "phase_end": "2027-01-10",
+  "overdue": false
+ },
+ "advice": "Ahead by 2.2 study days: keep the daily minimum, the lead is the buffer for sick days.",
+ "forecast_lessons_done": {
+  "P1 Module 2": "2027-01-04 (plan 2027-01-10)",
+  "P2 Module 3": "2027-02-11 (plan 2027-02-28)",
+  "P3 Module 4": "2027-03-22 (plan 2027-04-18)"
+ },
+ "modules": {
+  "4184": {
+   "lessons": 69,
+   "lessons_done": 37,
+   "pages": 1211,
+   "pages_done": 715,
+   "next": [
+    {
+     "lesson": "Air Law 22 The Aeronautical Information Service",
+     "pages": 22
+    },
+    {
+     "lesson": "Air Law 23 Security",
+     "pages": 20
+    },
+    {
+     "lesson": "Air Law 24 Departure Procedures",
+     "pages": 15
+    }
+   ],
+   "subjects": {
+    "Air Law": {
+     "lessons": 38,
+     "lessons_done": 21,
+     "pages_left": 282
+    },
+    "Rad Nav": {
+     "lessons": 17,
+     "lessons_done": 13,
+     "pages_left": 49
+    },
+    "Flt Plan": {
+     "lessons": 14,
+     "lessons_done": 3,
+     "pages_left": 165
+    }
+   },
+   "tests": 19,
+   "tests_done": 11
+  },
+  "4185": {
+   "lessons": 65,
+   "lessons_done": 0,
+   "pages": 1104,
+   "pages_done": 0,
+   "next": [
+    {
+     "lesson": "Met 01 The Atmosphere",
+     "pages": 23
+    },
+    {
+     "lesson": "Met 02 Altimetry",
+     "pages": 21
+    },
+    {
+     "lesson": "Met 03 Temperature",
+     "pages": 23
+    }
+   ],
+   "subjects": {
+    "Met": {
+     "lessons": 25,
+     "lessons_done": 0,
+     "pages_left": 465
+    },
+    "PoF(H)": {
+     "lessons": 26,
+     "lessons_done": 0,
+     "pages_left": 428
+    },
+    "Perf(H)": {
+     "lessons": 14,
+     "lessons_done": 0,
+     "pages_left": 211
+    }
+   },
+   "tests": 16,
+   "tests_done": 0
+  },
+  "4186": {
+   "lessons": 61,
+   "lessons_done": 0,
+   "pages": 1150,
+   "pages_done": 0,
+   "next": [
+    {
+     "lesson": "AGK 01 Stress, Fatigue and Airframe Design",
+     "pages": 27
+    },
+    {
+     "lesson": "AGK 02 Principles of Hydraulics",
+     "pages": 20
+    },
+    {
+     "lesson": "AGK 03 Hydraulic Valves and Actuators",
+     "pages": 18
+    }
+   ],
+   "subjects": {
+    "AGK": {
+     "lessons": 37,
+     "lessons_done": 0,
+     "pages_left": 620
+    },
+    "M&B": {
+     "lessons": 7,
+     "lessons_done": 0,
+     "pages_left": 119
+    },
+    "Op Proc": {
+     "lessons": 17,
+     "lessons_done": 0,
+     "pages_left": 411
+    }
+   },
+   "tests": 18,
+   "tests_done": 0
+  }
+ },
+ "total": {
+  "pages": 3465,
+  "pages_done": 715,
+  "percent": 20.6,
+  "pages_left": 2750,
+  "hours_left_at_speed": 98.2
+ },
+ "last_sessions": [
+  {
+   "start": "2026-12-22 10:36",
+   "end": "11:37",
+   "lesson": "Air Law 22 The Aeronautical Information Service",
+   "minutes": 61
+  },
+  {
+   "start": "2026-12-20 10:53",
+   "end": "11:30",
+   "lesson": "Air Law 19 Aerodrome Markings",
+   "minutes": 37
+  },
+  {
+   "start": "2026-12-20 10:05",
+   "end": "10:45",
+   "lesson": "Air Law 18 Aerodromes",
+   "minutes": 40
+  },
+  {
+   "start": "2026-12-18 15:49",
+   "end": "16:08",
+   "lesson": "Air Law 17 Aircraft Accident and Investigation",
+   "minutes": 18
+  },
+  {
+   "start": "2026-12-18 11:35",
+   "end": "12:01",
+   "lesson": "Rad Nav 11 SSR",
+   "minutes": 26
+  }
+ ],
+ "note": "pages = pages of lessons ticked complete in ATPdigital; minutes = ATPdigital study sessions",
+ "day": {
+  "segments": [
+   {
+    "from": "10:39",
+    "to": "11:30",
+    "mode": "studying"
+   },
+   {
+    "from": "11:30",
+    "to": "13:24",
+    "mode": "break"
+   },
+   {
+    "from": "13:24",
+    "to": null,
+    "mode": "studying"
+   }
+  ],
+  "note": {
+   "time": "13:47",
+   "text": "prüfungssimulation abegebrochen. 30min inaktiv. so ein blödsinn. ich starte neu :("
+  },
+  "topics": [
+   "Air Law 22"
+  ],
+  "minutes_target": 120,
+  "pages": 0,
+  "pages_target": 42,
+  "lessons": 0,
+  "lessons_target": 2,
+  "tests": 0,
+  "minutes": 61,
+  "minutes_kind": "sessions",
+  "time_missing": false,
+  "events": []
+ },
+ "plan": {
+  "minimum_pages": 42,
+  "ahead_days": 2.2,
+  "today": [
+   {
+    "t": "Air Law 22",
+    "title": "The Aeronautical Information Service",
+    "pages": 22,
+    "test": false,
+    "done": false
+   },
+   {
+    "t": "Air Law 23",
+    "title": "Security",
+    "pages": 20,
+    "test": false,
+    "done": false
+   }
+  ],
+  "extra": [],
+  "next": [
+   {
+    "date": "2026-12-23",
+    "items": [
+     {
+      "t": "Air Law 24",
+      "title": "Departure Procedures",
+      "pages": 15,
+      "test": false
+     },
+     {
+      "t": "Air Law 25",
+      "title": "Approach Procedures",
+      "pages": 28,
+      "test": false
+     }
+    ],
+    "pages": 43
+   },
+   {
+    "date": "2026-12-24",
+    "items": [
+     {
+      "t": "Air Law 26",
+      "title": "Abbreviations",
+      "pages": 12,
+      "test": false
+     },
+     {
+      "t": "Air Law 27",
+      "title": "Holding Procedures",
+      "pages": 11,
+      "test": false
+     },
+     {
+      "t": "Test Air Law 22-27",
+      "title": "",
+      "pages": 0,
+      "test": true
+     }
+    ],
+    "pages": 23
+   },
+   {
+    "date": "2026-12-27",
+    "items": [
+     {
+      "t": "Flt Plan 04",
+      "title": "IFR Planning 1",
+      "pages": 11,
+      "test": false
+     },
+     {
+      "t": "Flt Plan 05",
+      "title": "IFR Planning 2",
+      "pages": 9,
+      "test": false
+     },
+     {
+      "t": "Flt Plan 06",
+      "title": "IFR Planning 3 - EnRoute Charts",
+      "pages": 11,
+      "test": false
+     },
+     {
+      "t": "Flt Plan 07",
+      "title": "IFR Planning Ex",
+      "pages": 26,
+      "test": false
+     }
+    ],
+    "pages": 57
+   },
+   {
+    "date": "2026-12-28",
+    "items": [
+     {
+      "t": "Flt Plan 08",
+      "title": "Operational Flight Plans",
+      "pages": 16,
+      "test": false
+     },
+     {
+      "t": "Flt Plan 09",
+      "title": "ATC Flight Plans",
+      "pages": 28,
+      "test": false
+     },
+     {
+      "t": "Test Flt Plan 04-09",
+      "title": "",
+      "pages": 0,
+      "test": true
+     }
+    ],
+    "pages": 44
+   }
+  ],
+  "hint": null,
+  "finish": {
+   "module": 4184,
+   "plan": "2027-01-10",
+   "date": "2027-01-07"
+  },
+  "week_pages": 194,
+  "week_study_days": 5
+ },
+ "recap": {
+  "quiz": [
+   {
+    "t": "Rad Nav 12",
+    "title": "Satellite Navigation",
+    "done": false
+   },
+   {
+    "t": "Rad Nav 13",
+    "title": "Satellite Augmentation Systems",
+    "done": false
+   }
+  ],
+  "probe": {
+   "subject": "HPL",
+   "questions": 10,
+   "done": false,
+   "quizzes": []
+  }
+ },
+ "days": [
+  {
+   "segments": [
+    {
+     "from": "23:38",
+     "to": "23:39",
+     "mode": "break"
+    }
+   ],
+   "note": {
+    "time": "23:39",
+    "text": "Gut generlt(bei Sophie) danach TAS Duisburg"
+   },
+   "topics": [],
+   "minutes_target": 120,
+   "pages": 74,
+   "pages_target": 42,
+   "lessons": 4,
+   "lessons_target": 2,
+   "tests": 2,
+   "minutes": 76,
+   "minutes_kind": "at_least",
+   "time_missing": false,
+   "date": "2026-12-21",
+   "weekday": "Mon",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [
+    {
+     "from": "10:21",
+     "to": "11:45",
+     "mode": "studying"
+    },
+    {
+     "from": "11:45",
+     "to": "12:11",
+     "mode": "break"
+    }
+   ],
+   "note": null,
+   "topics": [
+    "Air Law 18",
+    "Air Law 19"
+   ],
+   "minutes_target": 120,
+   "pages": 61,
+   "pages_target": 31,
+   "lessons": 2,
+   "lessons_target": 1,
+   "tests": 0,
+   "minutes": 77,
+   "minutes_kind": "sessions",
+   "time_missing": false,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [],
+   "note": null,
+   "topics": [],
+   "minutes_target": 120,
+   "pages": 0,
+   "pages_target": 0,
+   "lessons": 0,
+   "lessons_target": 0,
+   "tests": 0,
+   "minutes": 0,
+   "minutes_kind": "none",
+   "time_missing": false,
+   "date": "2026-12-19",
+   "weekday": "Sat",
+   "study_day": false,
+   "events": []
+  },
+  {
+   "segments": [
+    {
+     "from": "10:52",
+     "to": "12:32",
+     "mode": "studying"
+    },
+    {
+     "from": "15:52",
+     "to": "16:13",
+     "mode": "studying"
+    }
+   ],
+   "note": {
+    "time": "09:41",
+    "text": "bearbeite Weiterbewilligungsantrag seit einer Stunde -.-"
+   },
+   "topics": [
+    "Rad Nav 10",
+    "Rad Nav 11",
+    "Air Law 17"
+   ],
+   "minutes_target": 120,
+   "pages": 55,
+   "pages_target": 33,
+   "lessons": 3,
+   "lessons_target": 2,
+   "tests": 1,
+   "minutes": 62,
+   "minutes_kind": "sessions",
+   "time_missing": false,
+   "date": "2026-12-18",
+   "weekday": "Fri",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [
+    {
+     "from": "10:55",
+     "to": "11:23",
+     "mode": "break"
+    },
+    {
+     "from": "11:23",
+     "to": "12:51",
+     "mode": "studying"
+    },
+    {
+     "from": "12:51",
+     "to": "14:17",
+     "mode": "break"
+    },
+    {
+     "from": "14:17",
+     "to": "14:19",
+     "mode": "studying"
+    },
+    {
+     "from": "14:19",
+     "to": "14:26",
+     "mode": "break"
+    },
+    {
+     "from": "14:26",
+     "to": "14:41",
+     "mode": "studying"
+    },
+    {
+     "from": "14:41",
+     "to": "14:50",
+     "mode": "break"
+    },
+    {
+     "from": "14:50",
+     "to": "14:52",
+     "mode": "studying"
+    },
+    {
+     "from": "14:52",
+     "to": "15:22",
+     "mode": "break"
+    },
+    {
+     "from": "15:22",
+     "to": "16:12",
+     "mode": "studying"
+    },
+    {
+     "from": "16:12",
+     "to": "16:18",
+     "mode": "break"
+    },
+    {
+     "from": "16:18",
+     "to": "17:08",
+     "mode": "studying"
+    }
+   ],
+   "note": {
+    "time": "10:55",
+    "text": "Programm update.. Mach mir sandwiches zum lernen :3"
+   },
+   "topics": [
+    "Rad Nav 08",
+    "Rad Nav 09"
+   ],
+   "minutes_target": 120,
+   "pages": 42,
+   "pages_target": 42,
+   "lessons": 2,
+   "lessons_target": 2,
+   "tests": 0,
+   "minutes": 159,
+   "minutes_kind": "sessions",
+   "time_missing": false,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [
+    {
+     "from": "11:33",
+     "to": "11:33",
+     "mode": "studying"
+    },
+    {
+     "from": "11:33",
+     "to": "11:37",
+     "mode": "studying"
+    },
+    {
+     "from": "11:37",
+     "to": "11:43",
+     "mode": "break"
+    },
+    {
+     "from": "11:43",
+     "to": "11:46",
+     "mode": "break"
+    },
+    {
+     "from": "11:46",
+     "to": "11:48",
+     "mode": "studying"
+    },
+    {
+     "from": "11:48",
+     "to": "11:48",
+     "mode": "break"
+    },
+    {
+     "from": "11:48",
+     "to": "12:19",
+     "mode": "studying"
+    },
+    {
+     "from": "12:21",
+     "to": "13:17",
+     "mode": "studying"
+    },
+    {
+     "from": "13:17",
+     "to": "13:45",
+     "mode": "break"
+    },
+    {
+     "from": "13:45",
+     "to": "13:55",
+     "mode": "studying"
+    }
+   ],
+   "note": {
+    "time": "13:17",
+    "text": "Essen"
+   },
+   "topics": [
+    "Air Law 15",
+    "Air Law 16"
+   ],
+   "minutes_target": 120,
+   "pages": 30,
+   "pages_target": 0,
+   "lessons": 2,
+   "lessons_target": 0,
+   "tests": 1,
+   "minutes": 81,
+   "minutes_kind": "sessions",
+   "time_missing": false,
+   "date": "2026-12-16",
+   "weekday": "Wed",
+   "study_day": false,
+   "events": []
+  },
+  {
+   "segments": [
+    {
+     "from": "17:11",
+     "to": "17:11",
+     "mode": "studying"
+    },
+    {
+     "from": "17:32",
+     "to": "17:33",
+     "mode": "studying"
+    }
+   ],
+   "note": {
+    "time": "17:14",
+    "text": "Un jetzt auch noch :3"
+   },
+   "topics": [],
+   "minutes_target": 120,
+   "pages": 0,
+   "pages_target": 0,
+   "lessons": 0,
+   "lessons_target": 0,
+   "tests": 0,
+   "minutes": 0,
+   "minutes_kind": "none",
+   "time_missing": false,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "study_day": false,
+   "events": []
+  }
+ ],
+ "upcoming": [],
+ "page_show_from": "2026-12-15 16:45",
+ "checks": [
+  {
+   "date": "2026-12-17",
+   "open_sessions": 2,
+   "double_sessions": 2
+  },
+  {
+   "date": "2026-12-21",
+   "pages_without_minutes": 74,
+   "minutes_kind": "at_least"
+  }
+ ],
+ "sleep": {
+  "last": null,
+  "week": [],
+  "recent": [],
+  "goal": {
+   "lights_out": "23:00",
+   "hours_min": 7.0,
+   "hours_max": 9.0
+  }
+ },
+ "sport": {
+  "today": [],
+  "week": [],
+  "recent": [],
+  "week_sessions": 0,
+  "goal_per_week": 3,
+  "min_minutes": 20
+ }
+}
