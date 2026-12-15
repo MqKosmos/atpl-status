@@ -1,0 +1,1580 @@
+{
+ "generated": "2027-01-02T18:52:34+0100",
+ "date": "2027-01-02",
+ "weekday": "Sat",
+ "study_day": true,
+ "today": {
+  "pages": 70,
+  "minutes": 159,
+  "minutes_kind": "at_least"
+ },
+ "week_mon_sun": {
+  "pages": 124,
+  "target_pages": 315,
+  "hours": 5.5,
+  "target_hours": 14.0,
+  "days_at_least": 1,
+  "days_without_time": 0
+ },
+ "last_14_days": {
+  "pages": 344,
+  "hours": 11.1,
+  "pages_per_day": 24.6,
+  "pages_per_study_day": 33.6,
+  "study_days": 14,
+  "forecast_ready": true,
+  "forecast_rate": 33.6
+ },
+ "active_streak_days": 3,
+ "idle_days": 0,
+ "status": {
+  "phase_today": "P1 Module 2",
+  "working_on": "P1 Module 2",
+  "pages_left": 287,
+  "study_days_left_in_phase": 8,
+  "pages_per_study_day_needed": 35.9,
+  "pages_vs_plan": -34,
+  "study_days_vs_plan": -1.0,
+  "phase_end": "2027-01-10",
+  "overdue": false
+ },
+ "advice": "Normal study day: 3 h block, 120 min study time.",
+ "forecast_lessons_done": {
+  "P1 Module 2": "2027-01-18 (plan 2027-01-10)",
+  "P2 Module 3": "2027-03-12 (plan 2027-02-28)",
+  "P3 Module 4": "2027-05-06 (plan 2027-04-18)"
+ },
+ "modules": {
+  "4184": {
+   "lessons": 69,
+   "lessons_done": 49,
+   "pages": 1211,
+   "pages_done": 924,
+   "next": [
+    {
+     "lesson": "Air Law 28 Altimeter Setting Procedures",
+     "pages": 8
+    },
+    {
+     "lesson": "Air Law 29 Parallel Runway Operation",
+     "pages": 9
+    },
+    {
+     "lesson": "Air Law 30 SSR Operating Procedures",
+     "pages": 8
+    }
+   ],
+   "subjects": {
+    "Air Law": {
+     "lessons": 38,
+     "lessons_done": 27,
+     "pages_left": 174
+    },
+    "Rad Nav": {
+     "lessons": 17,
+     "lessons_done": 13,
+     "pages_left": 49
+    },
+    "Flt Plan": {
+     "lessons": 14,
+     "lessons_done": 9,
+     "pages_left": 64
+    }
+   },
+   "tests": 19,
+   "tests_done": 13
+  },
+  "4185": {
+   "lessons": 65,
+   "lessons_done": 0,
+   "pages": 1104,
+   "pages_done": 0,
+   "next": [
+    {
+     "lesson": "Met 01 The Atmosphere",
+     "pages": 23
+    },
+    {
+     "lesson": "Met 02 Altimetry",
+     "pages": 21
+    },
+    {
+     "lesson": "Met 03 Temperature",
+     "pages": 23
+    }
+   ],
+   "subjects": {
+    "Met": {
+     "lessons": 25,
+     "lessons_done": 0,
+     "pages_left": 465
+    },
+    "PoF(H)": {
+     "lessons": 26,
+     "lessons_done": 0,
+     "pages_left": 428
+    },
+    "Perf(H)": {
+     "lessons": 14,
+     "lessons_done": 0,
+     "pages_left": 211
+    }
+   },
+   "tests": 16,
+   "tests_done": 0
+  },
+  "4186": {
+   "lessons": 61,
+   "lessons_done": 0,
+   "pages": 1150,
+   "pages_done": 0,
+   "next": [
+    {
+     "lesson": "AGK 01 Stress, Fatigue and Airframe Design",
+     "pages": 27
+    },
+    {
+     "lesson": "AGK 02 Principles of Hydraulics",
+     "pages": 20
+    },
+    {
+     "lesson": "AGK 03 Hydraulic Valves and Actuators",
+     "pages": 18
+    }
+   ],
+   "subjects": {
+    "AGK": {
+     "lessons": 37,
+     "lessons_done": 0,
+     "pages_left": 620
+    },
+    "M&B": {
+     "lessons": 7,
+     "lessons_done": 0,
+     "pages_left": 119
+    },
+    "Op Proc": {
+     "lessons": 17,
+     "lessons_done": 0,
+     "pages_left": 411
+    }
+   },
+   "tests": 18,
+   "tests_done": 0
+  }
+ },
+ "total": {
+  "pages": 3465,
+  "pages_done": 924,
+  "percent": 26.7,
+  "pages_left": 2541,
+  "hours_left_at_speed": 90.8
+ },
+ "last_sessions": [
+  {
+   "start": "2027-01-01 15:17",
+   "end": "15:51",
+   "lesson": "Flt Plan 05 IFR Planning 2",
+   "minutes": 34
+  },
+  {
+   "start": "2027-01-01 14:12",
+   "end": "14:47",
+   "lesson": "Flt Plan 04 IFR Planning 1",
+   "minutes": 35
+  },
+  {
+   "start": "2027-01-01 13:11",
+   "end": "13:13",
+   "lesson": "Flt Plan 04 IFR Planning 1",
+   "minutes": 1
+  },
+  {
+   "start": "2026-12-31 17:22",
+   "end": "17:23",
+   "lesson": "Inst 20 Autoflight",
+   "minutes": 1
+  },
+  {
+   "start": "2026-12-31 16:53",
+   "end": "16:56",
+   "lesson": "Inst 20 Autoflight",
+   "minutes": 2
+  }
+ ],
+ "note": "pages = pages of lessons ticked complete in ATPdigital; minutes = ATPdigital study sessions",
+ "day": {
+  "segments": [
+   {
+    "from": "12:34",
+    "to": "12:34",
+    "mode": "studying"
+   },
+   {
+    "from": "12:34",
+    "to": "14:45",
+    "mode": "break"
+   },
+   {
+    "from": "14:45",
+    "to": "15:56",
+    "mode": "studying"
+   },
+   {
+    "from": "15:56",
+    "to": "16:16",
+    "mode": "break"
+   },
+   {
+    "from": "18:11",
+    "to": "18:52",
+    "mode": "studying"
+   }
+  ],
+  "note": null,
+  "topics": [],
+  "minutes_target": 120,
+  "pages": 70,
+  "pages_target": 42,
+  "lessons": 3,
+  "lessons_target": 2,
+  "tests": 1,
+  "minutes": 159,
+  "minutes_kind": "at_least",
+  "time_missing": false,
+  "events": []
+ },
+ "plan": {
+  "minimum_pages": 45,
+  "ahead_days": -1.0,
+  "today": [
+   {
+    "t": "Flt Plan 07",
+    "title": "IFR Planning Ex",
+    "pages": 26,
+    "test": false,
+    "done": true
+   },
+   {
+    "t": "Flt Plan 08",
+    "title": "Operational Flight Plans",
+    "pages": 16,
+    "test": false,
+    "done": true
+   }
+  ],
+  "extra": [
+   {
+    "t": "Flt Plan 09",
+    "title": "ATC Flight Plans",
+    "pages": 28,
+    "test": false
+   },
+   {
+    "t": "Test Flt Plan 04-09",
+    "title": "",
+    "pages": 0,
+    "test": true
+   }
+  ],
+  "next": [
+   {
+    "date": "2027-01-03",
+    "items": [
+     {
+      "t": "Air Law 28",
+      "title": "Altimeter Setting Procedures",
+      "pages": 8,
+      "test": false
+     },
+     {
+      "t": "Air Law 29",
+      "title": "Parallel Runway Operation",
+      "pages": 9,
+      "test": false
+     },
+     {
+      "t": "Test Air Law 28-29",
+      "title": "",
+      "pages": 0,
+      "test": true
+     },
+     {
+      "t": "Air Law 30",
+      "title": "SSR Operating Procedures",
+      "pages": 8,
+      "test": false
+     },
+     {
+      "t": "Air Law 31",
+      "title": "ICAO Doc. 4444 Air Traffic Services",
+      "pages": 15,
+      "test": false
+     }
+    ],
+    "pages": 40
+   },
+   {
+    "date": "2027-01-04",
+    "items": [
+     {
+      "t": "Air Law 32",
+      "title": "Separation and Misc",
+      "pages": 19,
+      "test": false
+     },
+     {
+      "t": "Test Air Law 30-32",
+      "title": "",
+      "pages": 0,
+      "test": true
+     },
+     {
+      "t": "Rad Nav 14",
+      "title": "PBN Concepts",
+      "pages": 22,
+      "test": false
+     }
+    ],
+    "pages": 41
+   },
+   {
+    "date": "2027-01-05",
+    "items": [
+     {
+      "t": "Rad Nav 15",
+      "title": "PBN Operations",
+      "pages": 10,
+      "test": false
+     },
+     {
+      "t": "Rad Nav 16",
+      "title": "Specific RNAV and RNP Specifications",
+      "pages": 13,
+      "test": false
+     },
+     {
+      "t": "Test Rad Nav 14-16",
+      "title": "",
+      "pages": 0,
+      "test": true
+     },
+     {
+      "t": "Rad Nav 17",
+      "title": "Helicopter PBN Operations",
+      "pages": 4,
+      "test": false
+     },
+     {
+      "t": "Air Law 33",
+      "title": "Approach Control Services",
+      "pages": 13,
+      "test": false
+     }
+    ],
+    "pages": 40
+   },
+   {
+    "date": "2027-01-06",
+    "items": [
+     {
+      "t": "Air Law 34",
+      "title": "Aerodrome Control Service",
+      "pages": 11,
+      "test": false
+     },
+     {
+      "t": "Air Law 35",
+      "title": "Radar Services",
+      "pages": 13,
+      "test": false
+     },
+     {
+      "t": "Air Law 36",
+      "title": "Annex A",
+      "pages": 24,
+      "test": false
+     },
+     {
+      "t": "Test Air Law 33-36",
+      "title": "",
+      "pages": 0,
+      "test": true
+     }
+    ],
+    "pages": 48
+   }
+  ],
+  "hint": null,
+  "finish": {
+   "module": 4184,
+   "plan": "2027-01-10",
+   "date": "2027-01-10"
+  },
+  "week_pages": 315,
+  "week_study_days": 7
+ },
+ "recap": {
+  "quiz": [
+   {
+    "t": "Flt Plan 05",
+    "title": "IFR Planning 2",
+    "done": false
+   },
+   {
+    "t": "Flt Plan 06",
+    "title": "IFR Planning 3 - EnRoute Charts",
+    "done": false
+   }
+  ],
+  "probe": {
+   "subject": "HPL",
+   "questions": 10,
+   "done": false,
+   "quizzes": []
+  }
+ },
+ "days": [
+  {
+   "segments": [
+    {
+     "from": "10:27",
+     "to": "11:33",
+     "mode": "break"
+    },
+    {
+     "from": "11:33",
+     "to": "11:47",
+     "mode": "studying"
+    },
+    {
+     "from": "11:47",
+     "to": "11:56",
+     "mode": "break"
+    },
+    {
+     "from": "11:56",
+     "to": "12:51",
+     "mode": "studying"
+    },
+    {
+     "from": "13:05",
+     "to": "13:13",
+     "mode": "studying"
+    },
+    {
+     "from": "13:13",
+     "to": "14:12",
+     "mode": "break"
+    },
+    {
+     "from": "14:12",
+     "to": "14:51",
+     "mode": "studying"
+    },
+    {
+     "from": "14:51",
+     "to": "15:18",
+     "mode": "break"
+    },
+    {
+     "from": "15:18",
+     "to": "15:22",
+     "mode": "studying"
+    },
+    {
+     "from": "15:22",
+     "to": "15:37",
+     "mode": "break"
+    },
+    {
+     "from": "15:37",
+     "to": "16:07",
+     "mode": "studying"
+    },
+    {
+     "from": "16:07",
+     "to": "19:41",
+     "mode": "break"
+    },
+    {
+     "from": "19:41",
+     "to": "20:40",
+     "mode": "studying"
+    },
+    {
+     "from": "20:40",
+     "to": "20:40",
+     "mode": "break"
+    },
+    {
+     "from": "22:41",
+     "to": "24:00",
+     "mode": "studying"
+    }
+   ],
+   "note": null,
+   "topics": [
+    "Flt Plan 04",
+    "Flt Plan 05"
+   ],
+   "minutes_target": 120,
+   "pages": 31,
+   "pages_target": 57,
+   "lessons": 3,
+   "lessons_target": 4,
+   "tests": 1,
+   "minutes": 70,
+   "minutes_kind": "sessions",
+   "time_missing": false,
+   "date": "2027-01-01",
+   "weekday": "Fri",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [
+    {
+     "from": "16:40",
+     "to": "17:31",
+     "mode": "studying"
+    }
+   ],
+   "note": null,
+   "topics": [
+    "Inst 20"
+   ],
+   "minutes_target": 120,
+   "pages": 0,
+   "pages_target": 57,
+   "lessons": 0,
+   "lessons_target": 4,
+   "tests": 0,
+   "minutes": 51,
+   "minutes_kind": "sessions+manual",
+   "time_missing": false,
+   "date": "2026-12-31",
+   "weekday": "Thu",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [],
+   "note": null,
+   "topics": [],
+   "minutes_target": 120,
+   "pages": 0,
+   "pages_target": 57,
+   "lessons": 0,
+   "lessons_target": 4,
+   "tests": 0,
+   "minutes": 0,
+   "minutes_kind": "none",
+   "time_missing": false,
+   "date": "2026-12-30",
+   "weekday": "Wed",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [],
+   "note": null,
+   "topics": [],
+   "minutes_target": 120,
+   "pages": 0,
+   "pages_target": 57,
+   "lessons": 0,
+   "lessons_target": 4,
+   "tests": 0,
+   "minutes": 0,
+   "minutes_kind": "none",
+   "time_missing": false,
+   "date": "2026-12-29",
+   "weekday": "Tue",
+   "study_day": true,
+   "events": [
+    {
+     "date": "2026-12-29",
+     "from": "08:00",
+     "to": "08:15",
+     "label": "Termin"
+    }
+   ]
+  },
+  {
+   "segments": [
+    {
+     "from": "10:31",
+     "to": "11:04",
+     "mode": "break"
+    },
+    {
+     "from": "11:04",
+     "to": "11:04",
+     "mode": "studying"
+    },
+    {
+     "from": "11:04",
+     "to": "11:07",
+     "mode": "break"
+    },
+    {
+     "from": "11:07",
+     "to": "11:11",
+     "mode": "studying"
+    },
+    {
+     "from": "11:11",
+     "to": "11:12",
+     "mode": "break"
+    },
+    {
+     "from": "11:12",
+     "to": "11:17",
+     "mode": "studying"
+    },
+    {
+     "from": "11:17",
+     "to": "11:46",
+     "mode": "break"
+    },
+    {
+     "from": "11:46",
+     "to": "12:17",
+     "mode": "studying"
+    },
+    {
+     "from": "12:17",
+     "to": "13:02",
+     "mode": "break"
+    },
+    {
+     "from": "13:02",
+     "to": "14:21",
+     "mode": "studying"
+    },
+    {
+     "from": "14:53",
+     "to": "14:59",
+     "mode": "studying"
+    }
+   ],
+   "note": {
+    "time": "14:59",
+    "text": "- Krank -"
+   },
+   "topics": [
+    "Air Law 26",
+    "Air Law 27"
+   ],
+   "minutes_target": 120,
+   "pages": 23,
+   "pages_target": 43,
+   "lessons": 2,
+   "lessons_target": 4,
+   "tests": 0,
+   "minutes": 48,
+   "minutes_kind": "sessions",
+   "time_missing": false,
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [
+    {
+     "from": "09:42",
+     "to": "10:37",
+     "mode": "studying"
+    },
+    {
+     "from": "11:14",
+     "to": "11:14",
+     "mode": "break"
+    },
+    {
+     "from": "11:14",
+     "to": "12:09",
+     "mode": "studying"
+    },
+    {
+     "from": "15:42",
+     "to": "17:16",
+     "mode": "studying"
+    }
+   ],
+   "note": null,
+   "topics": [
+    "Air Law 25",
+    "Air Law 26"
+   ],
+   "minutes_target": 120,
+   "pages": 43,
+   "pages_target": 43,
+   "lessons": 2,
+   "lessons_target": 2,
+   "tests": 0,
+   "minutes": 109,
+   "minutes_kind": "sessions",
+   "time_missing": false,
+   "date": "2026-12-27",
+   "weekday": "Sun",
+   "study_day": true,
+   "events": []
+  },
+  {
+   "segments": [],
+   "note": null,
+   "topics": [],
+   "minutes_target": 120,
+   "pages": 0,
+   "pages_target": 0,
+   "lessons": 0,
+   "lessons_target": 0,
+   "tests": 0,
+   "minutes": 0,
+   "minutes_kind": "none",
+   "time_missing": false,
+   "date": "2026-12-26",
+   "weekday": "Sat",
+   "study_day": false,
+   "events": []
+  }
+ ],
+ "upcoming": [],
+ "page_show_from": "2026-12-15 16:45",
+ "checks": [
+  {
+   "date": "2026-12-17",
+   "open_sessions": 2,
+   "double_sessions": 2
+  },
+  {
+   "date": "2026-12-21",
+   "pages_without_minutes": 74,
+   "minutes_kind": "at_least"
+  },
+  {
+   "date": "2026-12-24",
+   "pages_without_minutes": 20,
+   "minutes_kind": "at_least"
+  },
+  {
+   "date": "2026-12-27",
+   "open_sessions": 1
+  },
+  {
+   "date": "2027-01-02",
+   "pages_without_minutes": 70,
+   "minutes_kind": "at_least"
+  }
+ ],
+ "sleep": {
+  "last": null,
+  "week": [],
+  "recent": [],
+  "goal": {
+   "lights_out": "23:00",
+   "hours_min": 7.0,
+   "hours_max": 9.0
+  }
+ },
+ "sport": {
+  "today": [],
+  "week": [],
+  "recent": [],
+  "week_sessions": 0,
+  "goal_per_week": 3,
+  "min_minutes": 20
+ },
+ "done": {
+  "modules": [
+   {
+    "n": "Modul 1",
+    "subjects": [
+     {
+      "s": "Gen Nav",
+      "total": 18,
+      "lessons": [
+       {
+        "c": "01",
+        "t": "CRP5 Tutorial 01"
+       },
+       {
+        "c": "02",
+        "t": "CRP5 Tutorial 02"
+       },
+       {
+        "c": "03",
+        "t": "CRP5 Tutorial 03"
+       },
+       {
+        "c": "04",
+        "t": "CRP5 Tutorial 04"
+       },
+       {
+        "c": "05",
+        "t": "Directions and Coordinates"
+       },
+       {
+        "c": "06",
+        "t": "Coordinates and Distance"
+       },
+       {
+        "c": "07",
+        "t": "Lines on the Earth"
+       },
+       {
+        "c": "08",
+        "t": "Magnetism and Compasses"
+       },
+       {
+        "c": "09",
+        "t": "Conic Projections"
+       },
+       {
+        "c": "10",
+        "t": "Mercator and Polar Stereo Projections"
+       },
+       {
+        "c": "11",
+        "t": "Temperatures and Altitudes"
+       },
+       {
+        "c": "12",
+        "t": "Glidepath Calculations and Speed"
+       },
+       {
+        "c": "13",
+        "t": "Fuel Calculations"
+       },
+       {
+        "c": "14",
+        "t": "Triangle of Velocities and Dead Reckoning"
+       },
+       {
+        "c": "15",
+        "t": "Plotting"
+       },
+       {
+        "c": "16",
+        "t": "Navigation Techniques"
+       },
+       {
+        "c": "17",
+        "t": "More Techniques and MDR"
+       },
+       {
+        "c": "18",
+        "t": "Solar System and Time"
+       }
+      ],
+      "tests": [
+       {
+        "c": "05-07",
+        "ok": true
+       },
+       {
+        "c": "08",
+        "ok": true
+       },
+       {
+        "c": "09",
+        "ok": true
+       },
+       {
+        "c": "10",
+        "ok": true
+       },
+       {
+        "c": "11-13",
+        "ok": true
+       },
+       {
+        "c": "14",
+        "ok": true
+       },
+       {
+        "c": "15",
+        "ok": true
+       },
+       {
+        "c": "16",
+        "ok": true
+       },
+       {
+        "c": "17",
+        "ok": true
+       },
+       {
+        "c": "18",
+        "ok": true
+       }
+      ]
+     },
+     {
+      "s": "Inst",
+      "total": 29,
+      "lessons": [
+       {
+        "c": "01",
+        "t": "Principles & Sensors"
+       },
+       {
+        "c": "02",
+        "t": "Airspeed Indicators"
+       },
+       {
+        "c": "03",
+        "t": "Altimeters"
+       },
+       {
+        "c": "04",
+        "t": "Pressure Instrument Calculations"
+       },
+       {
+        "c": "05",
+        "t": "VSI and ADC"
+       },
+       {
+        "c": "06",
+        "t": "Gyro Principles"
+       },
+       {
+        "c": "07",
+        "t": "Direction Indicators"
+       },
+       {
+        "c": "08",
+        "t": "Attitude Indicators"
+       },
+       {
+        "c": "09",
+        "t": "Turn Indicators and Coordinators"
+       },
+       {
+        "c": "10",
+        "t": "Ring Laser Gyros and Datalinks"
+       },
+       {
+        "c": "11",
+        "t": "Magnetism"
+       },
+       {
+        "c": "12",
+        "t": "Direct Reading Compasses"
+       },
+       {
+        "c": "13",
+        "t": "Remote Indicating Gyro Compasses"
+       },
+       {
+        "c": "14",
+        "t": "Stable Platform INS"
+       },
+       {
+        "c": "15",
+        "t": "INS Operation"
+       },
+       {
+        "c": "16",
+        "t": "Strapdown INS and IRS"
+       },
+       {
+        "c": "17",
+        "t": "FMS Preflight"
+       },
+       {
+        "c": "18",
+        "t": "FMS In Flight"
+       },
+       {
+        "c": "19",
+        "t": "EFIS"
+       },
+       {
+        "c": "20",
+        "t": "Autoflight"
+       },
+       {
+        "c": "21",
+        "t": "Warning & Recording Systems Intro"
+       },
+       {
+        "c": "22",
+        "t": "GPWS & TAWS"
+       },
+       {
+        "c": "23",
+        "t": "TCAS"
+       },
+       {
+        "c": "24",
+        "t": "Powerplant & System Monitoring"
+       },
+       {
+        "c": "25",
+        "t": "Torque, Temperature and Vibration"
+       },
+       {
+        "c": "26",
+        "t": "Glass Cockpit Displays"
+       },
+       {
+        "c": "27",
+        "t": "Fuel Gauging Systems"
+       },
+       {
+        "c": "28",
+        "t": "Computers and Software"
+       },
+       {
+        "c": "29",
+        "t": "Newer Technology"
+       }
+      ],
+      "tests": [
+       {
+        "c": "01-05",
+        "ok": true
+       },
+       {
+        "c": "06-10",
+        "ok": true
+       },
+       {
+        "c": "11-13",
+        "ok": true
+       },
+       {
+        "c": "14-19",
+        "ok": true
+       },
+       {
+        "c": "20",
+        "ok": true
+       },
+       {
+        "c": "21-23",
+        "ok": true
+       },
+       {
+        "c": "24-29",
+        "ok": true
+       }
+      ]
+     },
+     {
+      "s": "HPL",
+      "total": 21,
+      "lessons": [
+       {
+        "c": "01",
+        "t": "Basic Concepts"
+       },
+       {
+        "c": "02",
+        "t": "Respiration"
+       },
+       {
+        "c": "03",
+        "t": "Circulation"
+       },
+       {
+        "c": "04",
+        "t": "Hypoxia, Hyperventilation, Acceleration"
+       },
+       {
+        "c": "06",
+        "t": "The Eye and Vision"
+       },
+       {
+        "c": "07",
+        "t": "The Ear and Hearing"
+       },
+       {
+        "c": "08",
+        "t": "The Nervous and Endocrine Systems"
+       },
+       {
+        "c": "09",
+        "t": "Integrating the Sensory Inputs, Illusions"
+       },
+       {
+        "c": "10",
+        "t": "Integrating the Sensory Inputs, Spatial Orientation, Vertigo"
+       },
+       {
+        "c": "11",
+        "t": "Health, Common Ailments"
+       },
+       {
+        "c": "12",
+        "t": "Health in Aviation"
+       },
+       {
+        "c": "13",
+        "t": "Sleep"
+       },
+       {
+        "c": "14",
+        "t": "The Information Processing Systems"
+       },
+       {
+        "c": "15",
+        "t": "Perception"
+       },
+       {
+        "c": "16",
+        "t": "Memory, Learning, Acquiring Skills"
+       },
+       {
+        "c": "17",
+        "t": "Human Error, Error Generation"
+       },
+       {
+        "c": "18",
+        "t": "Strategies for Coping with Human Error"
+       },
+       {
+        "c": "19",
+        "t": "Cockpit and Crew Management"
+       },
+       {
+        "c": "20",
+        "t": "Personality"
+       },
+       {
+        "c": "21",
+        "t": "Human Overload and Underload"
+       },
+       {
+        "c": "22",
+        "t": "Advanced Cockpit Automation"
+       }
+      ],
+      "tests": [
+       {
+        "c": "01-04",
+        "ok": true
+       },
+       {
+        "c": "06-10",
+        "ok": true
+       },
+       {
+        "c": "11-13",
+        "ok": true
+       },
+       {
+        "c": "14-18",
+        "ok": true
+       },
+       {
+        "c": "19-22",
+        "ok": true
+       }
+      ]
+     },
+     {
+      "s": "Comms",
+      "total": 9,
+      "lessons": [
+       {
+        "c": "01",
+        "t": "Radio Theory"
+       },
+       {
+        "c": "02",
+        "t": "Cockpit Equipment"
+       },
+       {
+        "c": "03",
+        "t": "Categories of Messages"
+       },
+       {
+        "c": "04",
+        "t": "Radio Techniques"
+       },
+       {
+        "c": "05",
+        "t": "Radio Phraseology"
+       },
+       {
+        "c": "06",
+        "t": "Standard Instructions"
+       },
+       {
+        "c": "07",
+        "t": "Radar Procedures"
+       },
+       {
+        "c": "08",
+        "t": "Communications Failure"
+       },
+       {
+        "c": "09",
+        "t": "Met Reporting Procedures"
+       }
+      ],
+      "tests": [
+       {
+        "c": "01-02",
+        "ok": true
+       },
+       {
+        "c": "03-06",
+        "ok": true
+       },
+       {
+        "c": "07-09",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Modul 2",
+    "subjects": [
+     {
+      "s": "Air Law",
+      "total": 38,
+      "lessons": [
+       {
+        "c": "01",
+        "t": "The Basis for International Aviation Legislation"
+       },
+       {
+        "c": "02",
+        "t": "The ICAO & The Chicago Convention"
+       },
+       {
+        "c": "03",
+        "t": "The Articles of the Chicago Convention"
+       },
+       {
+        "c": "04",
+        "t": "Other International Conventions"
+       },
+       {
+        "c": "05",
+        "t": "Personnel Licensing"
+       },
+       {
+        "c": "06",
+        "t": "Applicability of the Rules of the Air"
+       },
+       {
+        "c": "07",
+        "t": "Definitions"
+       },
+       {
+        "c": "08",
+        "t": "Visual and Instrument Flight Rules"
+       },
+       {
+        "c": "09",
+        "t": "Signals Part 1"
+       },
+       {
+        "c": "10",
+        "t": "Signals Part 2"
+       },
+       {
+        "c": "11",
+        "t": "Interception"
+       },
+       {
+        "c": "12",
+        "t": "Aircraft Markings and Airworthiness"
+       },
+       {
+        "c": "13",
+        "t": "Facilitation"
+       },
+       {
+        "c": "14",
+        "t": "Division of Airspace"
+       },
+       {
+        "c": "15",
+        "t": "Annex 11 Air Traffic Services",
+        "d": "2026-12-16"
+       },
+       {
+        "c": "16",
+        "t": "Alerting Services and Search and Rescue",
+        "d": "2026-12-16"
+       },
+       {
+        "c": "17",
+        "t": "Aircraft Accident and Investigation",
+        "d": "2026-12-18"
+       },
+       {
+        "c": "18",
+        "t": "Aerodromes",
+        "d": "2026-12-20"
+       },
+       {
+        "c": "19",
+        "t": "Aerodrome Markings",
+        "d": "2026-12-20"
+       },
+       {
+        "c": "20",
+        "t": "Aerodrome Lighting",
+        "d": "2026-12-21"
+       },
+       {
+        "c": "21",
+        "t": "Aerodrome Definitions",
+        "d": "2026-12-21"
+       },
+       {
+        "c": "22",
+        "t": "The Aeronautical Information Service",
+        "d": "2026-12-22"
+       },
+       {
+        "c": "23",
+        "t": "Security",
+        "d": "2026-12-24"
+       },
+       {
+        "c": "24",
+        "t": "Departure Procedures",
+        "d": "2026-12-27"
+       },
+       {
+        "c": "25",
+        "t": "Approach Procedures",
+        "d": "2026-12-27"
+       },
+       {
+        "c": "26",
+        "t": "Abbreviations",
+        "d": "2026-12-28"
+       },
+       {
+        "c": "27",
+        "t": "Holding Procedures",
+        "d": "2026-12-28"
+       }
+      ],
+      "tests": [
+       {
+        "c": "01-04",
+        "ok": true
+       },
+       {
+        "c": "05-08",
+        "ok": true
+       },
+       {
+        "c": "09-11",
+        "ok": true
+       },
+       {
+        "c": "12-13",
+        "ok": true
+       },
+       {
+        "c": "14-16",
+        "ok": true
+       },
+       {
+        "c": "17-21",
+        "ok": true
+       },
+       {
+        "c": "22-27",
+        "ok": true
+       },
+       {
+        "c": "28-29",
+        "ok": false
+       },
+       {
+        "c": "30-32",
+        "ok": false
+       },
+       {
+        "c": "33-36",
+        "ok": false
+       },
+       {
+        "c": "37-38",
+        "ok": false
+       }
+      ]
+     },
+     {
+      "s": "Rad Nav",
+      "total": 17,
+      "lessons": [
+       {
+        "c": "01",
+        "t": "Radio Theory"
+       },
+       {
+        "c": "02",
+        "t": "Radio Wave Propagation"
+       },
+       {
+        "c": "03",
+        "t": "Communications"
+       },
+       {
+        "c": "04",
+        "t": "NDB and ADF"
+       },
+       {
+        "c": "05",
+        "t": "VOR"
+       },
+       {
+        "c": "06",
+        "t": "ILS"
+       },
+       {
+        "c": "07",
+        "t": "Microwave Landing System"
+       },
+       {
+        "c": "08",
+        "t": "Radar Theory and Ground Radar",
+        "d": "2026-12-17"
+       },
+       {
+        "c": "09",
+        "t": "Airborne Weather Radar",
+        "d": "2026-12-17"
+       },
+       {
+        "c": "10",
+        "t": "DME",
+        "d": "2026-12-18"
+       },
+       {
+        "c": "11",
+        "t": "SSR",
+        "d": "2026-12-18"
+       },
+       {
+        "c": "12",
+        "t": "Satellite Navigation",
+        "d": "2026-12-21"
+       },
+       {
+        "c": "13",
+        "t": "Satellite Augmentation Systems",
+        "d": "2026-12-21"
+       }
+      ],
+      "tests": [
+       {
+        "c": "01-03",
+        "ok": true
+       },
+       {
+        "c": "04-07",
+        "ok": true
+       },
+       {
+        "c": "08-11",
+        "ok": true
+       },
+       {
+        "c": "12-13",
+        "ok": true
+       },
+       {
+        "c": "14-16",
+        "ok": false
+       }
+      ]
+     },
+     {
+      "s": "Flt Plan",
+      "total": 14,
+      "lessons": [
+       {
+        "c": "01",
+        "t": "Introduction and Terminology"
+       },
+       {
+        "c": "02",
+        "t": "VFR Route Planning 1"
+       },
+       {
+        "c": "03",
+        "t": "VFR Route Planning 2"
+       },
+       {
+        "c": "04",
+        "t": "IFR Planning 1",
+        "d": "2027-01-01"
+       },
+       {
+        "c": "05",
+        "t": "IFR Planning 2",
+        "d": "2027-01-01"
+       },
+       {
+        "c": "06",
+        "t": "IFR Planning 3 - EnRoute Charts",
+        "d": "2027-01-01"
+       },
+       {
+        "c": "07",
+        "t": "IFR Planning Ex",
+        "d": "2027-01-02"
+       },
+       {
+        "c": "08",
+        "t": "Operational Flight Plans",
+        "d": "2027-01-02"
+       },
+       {
+        "c": "09",
+        "t": "ATC Flight Plans",
+        "d": "2027-01-02"
+       }
+      ],
+      "tests": [
+       {
+        "c": "01-03",
+        "ok": true
+       },
+       {
+        "c": "04-09",
+        "ok": true
+       },
+       {
+        "c": "10-14",
+        "ok": false
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "exams": [
+   {
+    "s": "Communications",
+    "ok": false
+   },
+   {
+    "s": "Human Performance & Limitations",
+    "ok": true
+   },
+   {
+    "s": "Instrumentation",
+    "ok": false
+   }
+  ]
+ }
+}

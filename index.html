@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Robins ATPL-Stand</title>
+<style>
+  :root { color-scheme:light dark; --bg:#f3f4f1; --card:#ffffff; --ink:#1b1e1c; --mute:#5f6660; --line:#dde0da; --class:#7a6a94;
+          --study:#23734a; --break:#3f7fc4; --other:#8a7f9c; --none:#8a8984; --bar:#23734a; --barbg:#e4e7e1; --bad:#ae3c28; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#131514; --card:#1c1f1d; --ink:#ecefeb; --mute:#a0a8a1; --line:#313632; --class:#b5a4d2;
+            --study:#5cbd87; --break:#62a5e8; --other:#a79bbd; --none:#7d7c77; --bar:#5cbd87; --barbg:#2b302c; --bad:#ec8069; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:16px 14px 40px; }
+  h1 { font-size:22px; line-height:1.25; font-weight:650; margin:6px 2px 14px; }
+  h2 { font-size:18px; font-weight:600; margin:0 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
+  .mode { display:flex; align-items:center; gap:14px; }
+  .dot { width:18px; height:18px; border-radius:50%; flex:none; background:var(--none); }
+  .dot.studying { background:var(--study); box-shadow:0 0 0 6px color-mix(in srgb, var(--study) 22%, transparent); }
+  .dot.break { background:var(--break); } .dot.other { background:var(--other); } .dot.away { background:var(--none); }
+  .mode-text { font-size:22px; font-weight:650; }
+  .sub { color:var(--mute); font-size:14px; }
+  .row { display:flex; justify-content:space-between; gap:10px; margin:6px 0 4px; font-size:15px; }
+  .row b { font-variant-numeric:tabular-nums; }
+  .bar { height:9px; background:var(--barbg); border-radius:6px; overflow:hidden; }
+  .bar > i { display:block; width:0; height:100%; background:var(--bar); border-radius:6px; }
+  .week { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; }
+  .day { border:1px solid var(--line); border-radius:10px; padding:7px 2px; font-size:14px; min-height:48px; }
+  .day .n { font-weight:650; } .day .t { color:var(--mute); font-size:12px; }
+  .day.on { border-color:var(--study); } .day.today { outline:2px solid var(--ink); outline-offset:1px; }
+  .day.done .t { color:var(--study); font-weight:600; }
+  .day .s { font-size:11px; color:var(--mute); } .day .s.ok { color:var(--study); font-weight:600; }
+  .big { font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .mod { margin-bottom:14px; } .mod:last-child { margin-bottom:0; }
+  .subj { color:var(--mute); font-size:13px; margin-top:4px; }
+  ul { margin:0; padding-left:18px; } li { margin:3px 0; font-size:14px; }
+  .bad { color:var(--bad); font-weight:600; } .good { color:var(--study); font-weight:600; }
+  .dot.studying { animation:pulse 1.8s ease-in-out infinite; } .dot.break { animation:blink 2.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform:scale(1.25); } } @keyframes blink { 50% { opacity:.45; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation:none !important; } }
+  .tl { position:relative; height:54px; margin:22px 0 4px; }
+  .tl .track { position:absolute; left:0; right:0; top:18px; height:22px; background:var(--barbg); border-radius:6px; overflow:hidden; }
+  .tl .seg { position:absolute; top:0; bottom:0; }
+  .tl .seg.studying { background:var(--study); } .tl .seg.break { background:var(--break); } .tl .seg.gold { background:#e2b100; }
+  .tl .plan { position:absolute; top:7px; height:6px; border-radius:3px; background:var(--study); opacity:.55; }
+  .tl .plan.meal { background:#e08a3c; opacity:.8; }
+  .tl .plan.sport { background:#2a9d8f; opacity:.8; } .tl .seg.sport { background:#2a9d8f; }
+  .day .sp { font-size:11px; color:#2a9d8f; font-weight:600; }
+  .tl .sleep { position:absolute; top:0; bottom:0; background:repeating-linear-gradient(135deg, transparent 0 4px, rgba(127,127,127,.28) 4px 7px); }
+  .tl .ev { position:absolute; top:16px; height:26px; border:2px dashed var(--other); border-radius:6px; box-sizing:border-box; }
+  .tl .now { position:absolute; top:12px; height:34px; width:2px; background:var(--ink); }
+  .tl .star { position:absolute; top:-16px; font-size:22px; line-height:1; transform:translateX(-50%); color:var(--none); }
+  .tl .star.gold { color:#e2b100; text-shadow:0 0 10px rgba(226,177,0,.7); }
+  .tl .hr { position:absolute; top:42px; font-size:10px; color:var(--mute); transform:translateX(-50%); }
+  .legend { font-size:12px; color:var(--mute); margin-bottom:10px; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin:0 4px 0 10px; } .legend i:first-child { margin-left:0; }
+  .bar > i.full { background:#e2b100; }
+  .note { margin-top:12px; padding:10px 12px; border-left:3px solid var(--line); font-style:italic; font-size:15px; }
+  .dhead { display:flex; align-items:center; gap:8px; margin:0 0 10px; } .dhead h2 { margin:0; flex:1; text-align:center; }
+  .dnav { font:inherit; font-size:20px; line-height:1; width:44px; height:44px; border:1px solid var(--line); border-radius:8px;
+          background:var(--card); color:var(--ink); cursor:pointer; } .dnav:disabled { opacity:.3; cursor:default; }
+  .day.click { cursor:pointer; } .day.click:hover { background:var(--barbg); }
+  .day.sel { background:color-mix(in srgb, var(--study) 18%, transparent); }
+  .mid { position:relative; height:13px; background:var(--barbg); border-radius:7px; }
+  .mid > i { position:absolute; top:0; bottom:0; background:var(--study); border-radius:7px; min-width:3px; } .mid > i.neg { background:var(--bad); }
+  .mid::after { content:""; position:absolute; left:calc(50% - 1px); top:-4px; bottom:-4px; width:2px; background:var(--ink); }
+  .midl { display:flex; justify-content:space-between; font-size:12px; color:var(--mute); margin-top:6px; }
+  .items { list-style:none; padding:0; margin:4px 0 0; } .items li { font-size:15px; display:flex; gap:8px; } .items li .p { margin-left:auto; color:var(--mute); white-space:nowrap; }
+  .items li.ok { color:var(--study); } .h3 { font-weight:600; font-size:14px; margin-top:14px; }
+  .hint { margin-top:12px; padding:10px 12px; border-left:3px solid var(--break); font-size:14px; }
+  .nextd { display:grid; grid-template-columns:78px 1fr auto; gap:2px 8px; font-size:14px; margin-top:4px; } .nextd .p { color:var(--mute); }
+  .tl .plan.recap { background:var(--other); opacity:.9; }
+  :focus-visible { outline:2px solid var(--break); outline-offset:2px; }
+  .warnbox { background:color-mix(in srgb, var(--break) 14%, transparent); border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:14px; }
+  details.lg { margin-bottom:8px; } details.lg summary, details.last summary { cursor:pointer; color:var(--mute); font-size:14px; padding:4px 0; }
+  .way { position:relative; height:22px; margin:34px 0 6px; border-radius:6px; background:var(--barbg); }
+  .way .ph { position:absolute; top:0; bottom:0; border-radius:4px; background:color-mix(in srgb, var(--study) 26%, transparent); overflow:hidden; } .way .ph i { display:block; height:100%; background:var(--study); }
+  .way .ph.fin { background:color-mix(in srgb, var(--break) 40%, transparent); } .way .cl { position:absolute; top:0; bottom:0; background:color-mix(in srgb, var(--class) 45%, transparent); }
+  .way .nw { position:absolute; top:-6px; bottom:-6px; width:2px; background:var(--ink); } .way .nw span { position:absolute; bottom:100%; left:0; font-size:12px; white-space:nowrap; }
+  .wayl { position:relative; height:20px; font-size:12px; color:var(--mute); } .wayl span { position:absolute; transform:translateX(-50%); white-space:nowrap; }
+  .key { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:12px; color:var(--mute); margin:6px 0 10px; } .key i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  footer { color:var(--mute); font-size:12px; text-align:center; margin-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Robins ATPL-Theorie</h1>
+  <div class="warnbox" id="stale" hidden></div>
+
+  <section class="card">
+    <div class="mode"><div id="dot" class="dot"></div>
+      <div><div id="mode" class="mode-text">Lade …</div><div id="since" class="sub"></div></div></div>
+  </section>
+
+  <section class="card">
+    <div class="dhead"><button id="dprev" class="dnav" aria-label="Tag davor">‹</button><h2 id="dh">Heute</h2><button id="dnext" class="dnav" aria-label="Tag danach">›</button></div>
+    <div id="tl" class="tl"></div>
+    <details class="lg"><summary>Farben erklärt</summary>
+    <div class="legend"><i style="background:var(--study)"></i>gelernt<i style="background:var(--break)"></i>Pause<i style="background:#e2b100"></i>über dem Tagesziel<i style="background:var(--study);opacity:.55;height:4px"></i>Lernblock<i style="background:#e08a3c;height:4px"></i>Essen<i style="background:var(--other);height:4px"></i>Abendtest<i style="background:#2a9d8f"></i>Sport<i style="background:repeating-linear-gradient(135deg,transparent 0 2px,rgba(127,127,127,.6) 2px 4px)"></i>Schlaf<i style="background:none;border:1.5px dashed var(--other)"></i>Termin</div></details>
+    <div class="sub" id="dplan" style="margin-bottom:8px"></div>
+    <div class="row"><span>Lernzeit</span><b id="dm"></b></div><div class="bar"><i id="dmb"></i></div>
+    <div class="row"><span>Seiten</span><b id="dp"></b></div><div class="bar"><i id="dpb"></i></div>
+    <div class="row"><span>Lektionen</span><b id="dl"></b></div><div class="bar"><i id="dlb"></i></div>
+    <div class="sub" id="dx" style="margin-top:10px"></div>
+    <div class="sub" id="dev" style="margin-top:6px"></div>
+    <div class="sub" id="dsl" style="margin-top:6px" hidden></div>
+    <div class="sub" id="dsp" style="margin-top:6px" hidden></div>
+    <div class="note" id="note" hidden></div>
+  </section>
+
+  <section class="card" id="pcard" hidden>
+    <h2>Plan</h2>
+    <div class="row" style="margin-top:0"><span id="ahl"></span><b id="ahn"></b></div>
+    <div class="mid" style="margin:8px 0 0"><i id="ahb"></i></div>
+    <div class="midl"><span>5 Tage zurück</span><span>im Plan</span><span>5 Tage voraus</span></div>
+    <div class="sub" id="fin" style="margin-top:8px"></div>
+    <div class="h3" id="tdh"></div><ul class="items" id="tdl"></ul>
+    <div class="hint" id="hint" hidden></div>
+    <div id="rcw" hidden><div class="h3">Abendtest (etwa 15 min)</div><ul class="items" id="rcl"></ul></div>
+    <div class="h3">Als Nächstes</div><div class="nextd" id="nxl"></div>
+  </section>
+
+  <section class="card">
+    <h2>Diese Woche</h2>
+    <div id="week" class="week"></div>
+    <div class="row" style="margin-top:14px"><span>Seiten</span><b id="wp"></b></div>
+    <div class="bar"><i id="wpb"></i></div>
+    <div class="row"><span>Lernzeit</span><b id="wh"></b></div>
+    <div class="bar"><i id="whb"></i></div>
+    <div id="wsr" hidden><div class="row"><span>Sport</span><b id="ws"></b></div><div class="bar"><i id="wsb"></i></div></div>
+    <div id="plan" class="sub" style="margin-top:10px"></div>
+    <div id="up" class="sub" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Der Weg bis zum 17. Mai</h2>
+    <div class="big" id="tp"></div>
+    <div class="sub" id="tps"></div>
+    <div class="way" id="way" role="img"></div><div class="wayl" id="wayl"></div>
+    <div class="key"><span><i style="background:var(--study)"></i>gelernt</span><span><i style="background:color-mix(in srgb,var(--study) 26%,transparent)"></i>Lernphase</span><span><i style="background:color-mix(in srgb,var(--class) 45%,transparent)"></i>Unterrichtswoche</span><span><i style="background:color-mix(in srgb,var(--break) 40%,transparent)"></i>Abschlussprüfungen</span></div>
+    <div class="sub" id="wayt"></div>
+  </section>
+
+  <section class="card">
+    <h2>Module</h2>
+    <div id="mods"></div>
+  </section>
+
+  <section class="card">
+    <details class="last"><summary>Zuletzt gelernt</summary><ul id="last"></ul></details>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+<script>
+const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
+const WD_EN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MODES = { studying:"Lernt gerade", break:"Macht Pause", other:"Macht gerade etwas anderes", away:"Lernt gerade nicht" };
+const API_MODE = "https://api.github.com/repos/MqKosmos/atpl-status/contents/mode.json";
+let tick = 0;
+// mode from the GitHub API (fresh within about a minute, also after a change from the phone); fallback: the page copy
+async function getMode() {
+  if (tick++ % 2 === 0) {
+    try {
+      const r = await fetch(API_MODE, { cache:"no-store", headers:{ Accept:"application/vnd.github.raw+json" } });
+      if (r.ok) { lastApiMode = await r.json(); return lastApiMode; }
+    } catch (e) {}
+  }
+  if (lastApiMode) return lastApiMode;
+  return get("mode.json");
+}
+let lastApiMode = null;
+const MODNAMES = { "4184":"Modul 2", "4185":"Modul 3", "4186":"Modul 4" };
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmtDate = s => { const [y,m,d] = s.slice(0,10).split("-"); return d+"."+m+"."; };
+const pct = (a,b) => b ? Math.max(0, Math.min(100, 100*a/b)) : 0;
+
+async function get(name) {
+  const r = await fetch(name + "?t=" + Date.now(), { cache:"no-store" });
+  if (!r.ok) throw new Error(name + " " + r.status);
+  return r.json();
+}
+
+function isStudyDay(d, plan) {
+  const k = iso(d), o = (plan.overrides || {})[k];
+  if (o === "on") return true; if (o === "off") return false;
+  const inPhase = plan.phases.some(p => p.start <= k && k <= p.end);
+  return inPhase && !plan.off_weekdays.includes(WD_EN[(d.getDay()+6)%7]);
+}
+
+// plan.json "light_days": a study day with a small page minimum
+const isLight = (d, plan) => isStudyDay(d, plan) && (plan.light_days || {})[iso(d)] != null;
+
+// the block follows the real start: first study time of the day. Under 10 min and already over = a wrong click, does not count
+function blockStart(segs, nowM, plan) {
+  const s = segs.find(s => s.mode === "studying" && (s.b - s.a >= 10 || s.b === nowM));
+  return s ? s.a : mins(plan.block.start);
+}
+
+function renderMode(m) {
+  if (!m || !m.mode) { $("mode").textContent = "Noch kein Status"; return; }
+  const since = new Date(m.since.replace(/([+-]\d\d)(\d\d)$/, "$1:$2"));
+  const now = new Date(), hrs = (now - since) / 36e5;
+  const sameDay = iso(since) === iso(now);
+  if (!sameDay) {
+    $("mode").textContent = "Heute noch kein Status";
+    $("since").textContent = "Zuletzt: " + (MODES[m.mode] || m.mode) + ", " + fmtDate(iso(since)) + " " + pad(since.getHours()) + ":" + pad(since.getMinutes());
+    return;
+  }
+  $("dot").className = "dot " + m.mode;
+  $("mode").textContent = MODES[m.mode] || m.mode;
+  $("since").textContent = "seit " + pad(since.getHours()) + ":" + pad(since.getMinutes()) + " Uhr" + (hrs > 3 ? " (vielleicht veraltet)" : "");
+}
+
+const T0 = 6 * 60, T1 = 24 * 60;                       // day bar from 06:00 to 24:00
+const mins = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+const pos = m => Math.max(0, Math.min(100, 100 * (m - T0) / (T1 - T0)));
+function div(cls, left, width) { const e = document.createElement("div"); e.className = cls;
+  if (left != null) e.style.left = left + "%"; if (width != null) e.style.width = width + "%"; return e; }
+function setBar(idText, idBar, val, target, unit) {
+  $(idText).textContent = val + (target ? " / " + target : "") + (unit || "");
+  const b = $(idBar); b.style.width = (target ? pct(val, target) : (val ? 100 : 0)) + "%";
+  b.className = target && val >= target ? "full" : "";
+}
+
+// selected day: null = today, else "YYYY-MM-DD" of a past day in st.days (Sophie clicks a weekday or the arrows)
+let selDate = null, lastData = null;
+// past days, newest first. If the laptop has not refreshed since midnight, the last refreshed day is still in st.day:
+// it counts as past too, and days without any data in between are shown as empty instead of being skipped
+function pastDays(st) {
+  const today = iso(new Date()), out = (st.days || []).filter(x => x.date < today);
+  if (!st.date || st.date >= today || !st.day) return out;
+  const end = (st.generated || "").slice(11, 16) || "24:00";    // a segment still open at the last refresh ends there
+  out.unshift(Object.assign({}, st.day, { date: st.date, segments: st.day.segments.map(s => s.to ? s : Object.assign({}, s, { to: end })) }));
+  for (let i = 0, d = new Date(st.date + "T12:00"); i < 7; i++) {
+    d.setDate(d.getDate() + 1); if (iso(d) >= today) break;
+    out.unshift({ date: iso(d), segments: [], topics: [], pages: 0, lessons: 0, tests: 0, minutes_target: 0, pages_target: 0, lessons_target: 0, nodata: true });
+  }
+  return out;
+}
+function dayTitle(k) {
+  const now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1); const y2 = new Date(now); y2.setDate(now.getDate() - 2);
+  if (k === iso(now)) return "Heute"; if (k === iso(y)) return "Gestern"; if (k === iso(y2)) return "Vorgestern";
+  return DAYS[(new Date(k + "T12:00").getDay() + 6) % 7] + " " + fmtDate(k);
+}
+function selectDay(k) {
+  selDate = (k && k !== iso(new Date())) ? k : null;
+  if (lastData) { const [plan, st, mode] = lastData; renderDay(plan, st, mode); renderWeek(plan, st); }
+}
+function renderDay(plan, st, mode) {
+  const now = new Date(), today = iso(now);
+  const past = selDate ? pastDays(st).find(x => x.date === selDate) : null;
+  if (selDate && !past) selDate = null;                      // day no longer in the data: back to today
+  const dayK = past ? past.date : today, dayD = new Date(dayK + "T12:00");
+  const nowM = past ? T1 : now.getHours() * 60 + now.getMinutes();
+  const d = past ? past : (st.date === today && st.day) ? st.day : { segments:[], topics:[], pages:0, lessons:0, tests:0,
+            minutes_target: plan.block.goal_minutes || plan.block.hours * 60, pages_target: 0, lessons_target: 0 };
+  // header with arrows: back through the past days in the data, forward up to today
+  const keys = [today].concat(pastDays(st).map(x => x.date));   // newest first
+  const ix = keys.indexOf(dayK);
+  $("dh").textContent = dayTitle(dayK);
+  $("dprev").disabled = ix < 0 || ix >= keys.length - 1; $("dnext").disabled = ix <= 0;
+  $("dprev").onclick = () => selectDay(keys[ix + 1]); $("dnext").onclick = () => selectDay(keys[ix - 1]);
+  // segments from the laptop log; today: the live mode closes or extends the open one (also after a change from the phone)
+  let segs = d.segments.map(s => ({ a: mins(s.from), b: s.to ? mins(s.to) : null, mode: s.mode }));
+  let live = null;
+  if (!past && mode && mode.mode && mode.since && mode.since.slice(0, 10) === today) live = { mode: mode.mode, m: mins(mode.since.slice(11, 16)) };
+  const last = segs[segs.length - 1];
+  if (last && last.b == null) last.b = (!live || live.mode === last.mode) ? nowM : Math.max(last.a, Math.min(nowM, live.m));
+  if (live && (live.mode === "studying" || live.mode === "break") && (!last || live.m >= last.b && !(last.mode === live.mode && last.b === nowM)))
+    segs.push({ a: live.m, b: nowM, mode: live.mode });
+  segs = segs.filter(s => s.b > s.a);
+  const studyMin = segs.filter(s => s.mode === "studying").reduce((n, s) => n + s.b - s.a, 0);
+  const material = (d.pages_target > 0 && d.pages >= d.pages_target) || (d.lessons_target > 0 && d.lessons >= d.lessons_target);
+  // minute at which the time target was reached
+  let acc = 0, hit = null;
+  for (const s of segs) { if (s.mode !== "studying") continue;
+    if (hit == null && d.minutes_target && acc + (s.b - s.a) >= d.minutes_target) hit = s.a + (d.minutes_target - acc); acc += s.b - s.a; }
+
+  const tl = $("tl"); tl.textContent = "";
+  const track = div("track"); tl.append(track);
+  // planned day: sleep as hatching in the track, meals and the study block as a thin lane above it
+  const items = [];
+  for (const p of (plan.day_plan || [])) {
+    if (p.days === "study" && !isStudyDay(dayD, plan)) continue;
+    const a = mins(p.from), b = mins(p.to);
+    const spans = b > a ? [[a, b]] : [[a, T1], [T0, b]];          // sleep crosses midnight
+    for (const [x, y] of spans) {
+      if (p.kind === "sleep") track.append(div("sleep", pos(x), pos(y) - pos(x)));
+      else tl.append(div(p.kind === "recap" ? "plan recap" : "plan meal", pos(x), pos(y) - pos(x)));
+    }
+    items.push({ m: a, t: p.kind === "sleep" ? p.from + " schlafen · " + p.to + " aufstehen" : p.from + " " + p.label });
+  }
+  if (isStudyDay(dayD, plan)) { const a = blockStart(segs, nowM, plan), b = Math.min(T1, a + plan.block.hours * 60), hm = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+    tl.append(div("plan", pos(a), pos(b) - pos(a)));
+    items.push({ m: a, t: hm(a) + "–" + hm(b) + " lernen" }); }
+  else items.push({ m: 0, t: "Lernfreier Tag" });
+  // sport window (plan.json "sport"): best after the block with a few hours gap, only on study days
+  const sp = plan.sport;
+  if (sp && (sp.days !== "study" || isStudyDay(dayD, plan))) { const a = mins(sp.from), b = mins(sp.to);
+    tl.append(div("plan sport", pos(a), pos(b) - pos(a))); items.push({ m: a, t: sp.from + " Sport" }); }
+  const sleepI = items.findIndex(i => i.t.includes("schlafen"));
+  const sl = sleepI >= 0 ? items.splice(sleepI, 1)[0] : null;
+  items.sort((x, y) => x.m - y.m);
+  $("dplan").textContent = (isLight(dayD, plan) ? "Kurzer Tag. " : "") + "Plan: " + (sl ? sl.t.split(" · ")[1] + " · " : "") + items.map(i => i.t).join(" · ") + (sl ? " · " + sl.t.split(" · ")[0] : "");
+  for (const s of segs) {
+    if (s.mode === "studying" && hit != null && material && s.b > hit) {
+      if (hit > s.a) track.append(div("seg studying", pos(s.a), pos(hit) - pos(s.a)));
+      track.append(div("seg gold", pos(Math.max(s.a, hit)), pos(s.b) - pos(Math.max(s.a, hit))));
+    } else track.append(div("seg " + s.mode, pos(s.a), pos(s.b) - pos(s.a)));
+  }
+  const spList = past ? ((st.sport && (st.sport.recent || [])) || []).filter(x => x.date === dayK)
+                      : (st.date === today && st.sport) ? st.sport.today : [];
+  for (const x of spList) track.append(div("seg sport", pos(mins(x.from)), pos(mins(x.to)) - pos(mins(x.from))));
+  const dsp = $("dsp");
+  if (spList.length) { dsp.hidden = false;
+    dsp.textContent = "Sport" + (past ? ": " : " heute: ") + spList.map(x => x.minutes + " min" + (x.kind ? " " + x.kind : "")).join(" + ") + " ✓"; }
+  else dsp.hidden = true;
+  for (const e of (d.events || []).filter(e => e.from && e.to)) {
+    const x = div("ev", pos(mins(e.from)), pos(mins(e.to)) - pos(mins(e.from))); x.title = e.label; tl.append(x); }
+  $("dev").textContent = (d.events || []).length ? (past ? "Termine: " : "Heute: ") + d.events.map(e => (e.from ? e.from + "–" + e.to + " " : "") + e.label).join(" · ") : "";
+  const up = (st.date === today ? st.upcoming : null) || [];
+  $("up").textContent = up.length ? "Demnächst: " + up.map(e => DAYS[(new Date(e.date + "T12:00").getDay() + 6) % 7] + " " + (e.from ? e.from + " " : "") + e.label).join(" · ") : "";
+  if (!past && nowM >= T0) tl.append(div("now", pos(nowM)));
+  if (hit != null) { const st_ = div("star" + (material ? " gold" : ""), pos(hit)); st_.textContent = material ? "★" : "☆";
+    st_.title = material ? "Tagesziel geschafft" : d.minutes_target + " Minuten geschafft, Stoff fehlt noch"; tl.append(st_); }
+  for (const h of [6, 9, 12, 15, 18, 21, 24]) { const e = div("hr", pos(h * 60)); e.textContent = h; tl.append(e); }
+
+  const atLeast = d.minutes_kind === "at_least" && d.minutes > studyMin;   // no reading time from the phone: only the tests are known
+  setBar("dm", "dmb", atLeast ? d.minutes : studyMin, d.minutes_target, " min");
+  if (atLeast) $("dm").textContent = "mindestens " + $("dm").textContent;
+  setBar("dp", "dpb", d.pages, d.pages_target, "");
+  setBar("dl", "dlb", d.lessons, d.lessons_target, "");
+  const bits = [];
+  if (d.nodata) bits.push("Für diesen Tag hat der Laptop noch keine Daten geschickt");
+  if (hit != null) bits.push(material ? "★ Tagesziel geschafft" : "☆ Zeit geschafft, Stoff fehlt noch");
+  else if ((d.time_missing || atLeast) && material) bits.push("★ Stoff für den Tag geschafft");
+  if (atLeast) bits.push("Am Handy gelernt: Nur die Tests haben eine Zeitangabe, die Lesezeit fehlt");
+  else if (d.time_missing) bits.push("Auf einem anderen Gerät gelernt, die Lernzeit fehlt hier");
+  if (d.tests) bits.push(d.tests + (d.tests === 1 ? " Test bestanden" : " Tests bestanden"));
+  if (d.topics && d.topics.length) bits.push("Themen: " + d.topics.join(", "));
+  $("dx").textContent = bits.join(" · ");
+  const n = $("note");
+  if (d.note && d.note.text) { n.hidden = false; n.textContent = "„" + d.note.text + "“ (" + d.note.time + ")"; } else n.hidden = true;
+  // sleep: only duration and whether the goal was met are public (times and rating stay on Robin's PC)
+  const slp = st.sleep, ds = $("dsl"), num = x => String(x).replace(".", ",");
+  const night = !slp ? null : past ? (slp.recent || []).find(x => x.date === dayK) : (slp.last && slp.last.date === st.date ? slp.last : null);
+  if (night) {
+    const g = slp.goal || {};
+    ds.hidden = false;
+    ds.textContent = (past ? "Schlaf in der Nacht davor: " : "Schlaf letzte Nacht: ") + num(night.hours) + " h · Ziel (Licht aus " + g.lights_out + ", " + num(g.hours_min) + " bis " + num(g.hours_max) + " h) " + (night.goal_met ? "erreicht" : "nicht erreicht");
+  } else ds.hidden = true;
+}
+
+function renderWeek(plan, st) {
+  const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - (now.getDay()+6)%7);
+  const box = $("week"); box.textContent = "";
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon); d.setDate(mon.getDate()+i);
+    const on = isStudyDay(d, plan), el = document.createElement("div");
+    const k = iso(d), canSee = k === iso(now) || pastDays(st).some(x => x.date === k);
+    el.className = "day" + (on ? " on" : "") + (k === iso(now) ? " today" : "") + (canSee ? " click" : "") + ((selDate || iso(now)) === k ? " sel" : "");
+    if (canSee) { el.onclick = () => selectDay(k); el.title = "Tag ansehen"; el.tabIndex = 0; el.setAttribute("role", "button");
+      el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectDay(k); } }; }
+    const n = document.createElement("div"); n.className = "n"; n.textContent = DAYS[i];
+    const t = document.createElement("div"); t.className = "t";
+    t.textContent = on ? plan.block.start : "frei";
+    el.append(n, t);
+    if (isLight(d, plan)) { const s = document.createElement("div"); s.className = "s"; s.textContent = "kurzer Tag"; el.append(s); }
+    const sn = ((st.sleep && st.sleep.week) || []).find(x => x.date === iso(d));
+    if (sn) { const s = document.createElement("div"); s.className = "s" + (sn.goal_met ? " ok" : ""); s.textContent = String(sn.hours).replace(".", ",") + " h" + (sn.goal_met ? " ✓" : ""); s.title = "Schlaf in der Nacht davor"; el.append(s); }
+    const spd = ((st.sport && st.sport.week) || []).filter(x => x.date === iso(d));
+    if (spd.length) { const s = document.createElement("div"); s.className = "sp"; s.textContent = "Sport " + spd.reduce((n, x) => n + x.minutes, 0) + "'"; s.title = spd.map(x => x.kind).filter(Boolean).join(", "); el.append(s); }
+    box.append(el);
+  }
+  // numbers from an earlier week (laptop not used since then) are not this week's numbers
+  const oldWeek = st.date < iso(mon);
+  const spw = st.sport;
+  if (spw && spw.goal_per_week) { $("wsr").hidden = false;
+    const wn = oldWeek ? 0 : spw.week_sessions;
+    $("ws").textContent = wn + " / " + spw.goal_per_week + " mal";
+    $("wsb").style.width = pct(wn, spw.goal_per_week) + "%"; }
+  const w = oldWeek ? { pages:0, hours:0 } : st.week_mon_sun;
+  $("wp").textContent = oldWeek ? "noch keine Daten" : w.pages + (w.target_pages ? " / " + w.target_pages : "");
+  $("wpb").style.width = pct(w.pages, w.target_pages) + "%";
+  const num = x => String(x).replace(".", ",");
+  $("wh").textContent = oldWeek ? "noch keine Daten" : num(w.hours) + (w.target_hours ? " / " + num(w.target_hours) : "") + " h";
+  if (w.days_at_least) $("wh").textContent = "mindestens " + $("wh").textContent;
+  if (w.days_without_time) $("wh").textContent += " (" + w.days_without_time + (w.days_without_time === 1 ? " Tag" : " Tage") + " ohne Zeitangabe)";
+  $("whb").style.width = pct(w.hours, w.target_hours) + "%";
+  const s = st.status || {}, v = s.study_days_vs_plan;
+  const p = $("plan"); p.textContent = "";
+  const span = document.createElement("span");
+  if (typeof v === "number") {
+    if (v <= -1) { span.className = "bad"; span.textContent = String(Math.abs(v)).replace(".", ",") + (Math.abs(v) === 1 ? " Lerntag" : " Lerntage") + " hinter dem Plan"; }
+    else if (v >= 1) { span.className = "good"; span.textContent = String(v).replace(".", ",") + (v === 1 ? " Lerntag" : " Lerntage") + " vor dem Plan"; }
+    else { span.className = "good"; span.textContent = "Im Plan"; }
+    p.append(span);
+  }
+  if (st.plan) p.append(" · Tagesminimum etwa " + st.plan.minimum_pages + " Seiten");
+}
+
+// moving plan: lead bar (middle = on plan), today's list, evening test, next days (status.json "plan" and "recap")
+function renderPlan(st, plan) {
+  const p = st.plan, today = st.date === iso(new Date());
+  $("pcard").hidden = !p; if (!p) return;
+  const v = p.ahead_days, a = Math.abs(v), one = a === 1, b = $("ahb"), w = Math.min(5, a) * 10;
+  $("ahl").textContent = v > 0 ? "Vorsprung" : v < 0 ? "Rückstand" : "Genau im Plan";
+  $("ahn").textContent = a ? String(a).replace(".", ",") + (one ? " Lerntag" : " Lerntage") : "";
+  b.className = v < 0 ? "neg" : ""; b.style.width = w + "%"; b.style.left = (v < 0 ? 50 - w : 50) + "%"; b.style.display = a ? "" : "none";
+  const f = p.finish;
+  $("fin").textContent = f ? "Mit dem Tagesminimum: " + (MODNAMES[f.module] || "Modul") + (f.date ? " fertig am " + fmtDate(f.date) : " nicht rechtzeitig fertig") + " (Plan " + fmtDate(f.plan) + ")" : "";
+  const li = (box, ok, text, right) => { const e = document.createElement("li"); if (ok) e.className = "ok";
+    const x = document.createElement("span"); x.textContent = (ok ? "✓ " : "○ ") + text; e.append(x);
+    if (right) { const r = document.createElement("span"); r.className = "p"; r.textContent = right; e.append(r); } box.append(e); };
+  const tl = $("tdl"); tl.textContent = "";
+  const all = p.today.length && p.today.every(x => x.done);
+  $("tdh").textContent = (today ? "Heute" : "Am " + fmtDate(st.date)) + (p.today.length && isLight(new Date(st.date + "T12:00"), plan) ? " (kurzer Tag)" : "") + (!p.today.length ? ": lernfrei" : all ? ": Minimum geschafft" : ": Minimum");
+  const pg = x => x.pages ? x.pages + " S." : "", nm = x => x.t + (x.title ? " " + x.title : "");
+  p.today.forEach(x => li(tl, x.done, nm(x), pg(x)));
+  p.extra.forEach(x => li(tl, true, nm(x) + " (vorgezogen)", pg(x)));
+  const h = $("hint"); h.hidden = !p.hint;
+  if (p.hint) h.textContent = "Tipp: " + p.hint.items.join(", ") + (p.hint.pages ? " (" + p.hint.pages + " Seiten)" : "") + " noch heute mitnehmen. Dann ist der Themenblock " + p.hint.block + " an einem Stück fertig.";
+  const r = st.recap, rl = $("rcl"); rl.textContent = "";
+  if (r && p.today.length) {
+    (r.quiz || []).forEach(x => li(rl, x.done, "Quiz " + nm(x), "zuletzt gelernt"));
+    if (r.probe && r.probe.quizzes.length) r.probe.quizzes.forEach(x => li(rl, x.done, "Quiz " + nm(x), "älterer Stoff"));
+    else if (r.probe) li(rl, r.probe.done, "Practice " + r.probe.subject + ", " + r.probe.questions + " Fragen", "älterer Stoff");
+  }
+  $("rcw").hidden = !rl.children.length;
+  const nx = $("nxl"); nx.textContent = "";
+  p.next.forEach(n => { const c = [DAYS[(new Date(n.date + "T12:00").getDay() + 6) % 7] + " " + fmtDate(n.date), (isLight(new Date(n.date + "T12:00"), plan) ? "Kurzer Tag: " : "") + n.items.map(x => x.t).join(", "), n.pages + " S."];
+    c.forEach((t, i) => { const e = document.createElement("span"); e.textContent = t; if (i !== 1) e.className = "p"; nx.append(e); }); });
+}
+
+// "2027-01-03 (plan 2027-01-10)" -> date, "done", or null when the lessons would not be finished in time / no data yet
+const fcDate = (v, st) => !v || (v !== "done" && !(st.last_14_days || {}).forecast_ready) ?   // a pace from fewer than 10 study days is not shown
+   undefined : v === "done" ? "done" : /^\d{4}-/.test(v) ? v.slice(0, 10) : v.startsWith("not before") ? null : undefined;
+function renderTotal(st, plan) {
+  const t = st.total, D1 = 864e5, day = s => new Date(s + "T12:00").getTime();
+  $("tp").textContent = String(t.percent).replace(".", ",") + " %";
+  $("tps").textContent = t.pages_done + " von " + t.pages + " Seiten aus den Modulen 2 bis 4";
+  const a = day(plan.phases[0].start), z = day(plan.course_end), X = ms => Math.max(0, Math.min(100, 100 * (ms - a) / (z - a))), w = $("way"), l = $("wayl");
+  w.textContent = ""; l.textContent = "";
+  plan.phases.forEach((p, i) => {
+    const s = X(day(p.start)), e = X(day(p.end) + D1), m = st.modules[p.module_id], ph = div("ph" + (m ? "" : " fin"), s, e - s);
+    if (m) { const f = document.createElement("i"); f.style.width = pct(m.pages_done, m.pages) + "%"; ph.append(f); }
+    w.append(ph);
+    if (i) { const c = X(day(plan.phases[i - 1].end) + D1); if (s > c) w.append(div("cl", c, s - c)); }
+    const n = document.createElement("span"); n.textContent = m ? MODNAMES[p.module_id] : "Finals"; n.style.left = Math.min(94, (s + e) / 2) + "%"; l.append(n);
+  });
+  const now = X(Date.now()), nw = div("nw", now), nt = document.createElement("span"); nt.textContent = "heute"; if (now > 85) nt.style.transform = "translateX(-100%)"; nw.append(nt); w.append(nw);
+  const left = Math.max(0, Math.round((z - day(iso(new Date()))) / D1)), f = fcDate(Object.values(st.forecast_lessons_done || {}).pop(), st), lastM = plan.phases.filter(p => p.module_id).pop();
+  const txt = "Noch " + left + (left === 1 ? " Tag" : " Tage") + " bis zum Kursende." + (f === "done" ? " Alle Lektionen sind geschafft." : f ? " In seinem Tempo ist der ganze Stoff etwa am " + fmtDate(f) + " durch, geplant ist der " + fmtDate(lastM.end) : f === null ? " In seinem Tempo wird der Stoff bis dahin nicht fertig." : "");
+  $("wayt").textContent = txt; w.setAttribute("aria-label", t.percent + " Prozent gelernt. " + txt);
+}
+
+function renderMods(st, plan) {
+  const box = $("mods"); box.textContent = "";
+  const fc = st.forecast_lessons_done || {};
+  const fcVals = Object.values(fc);
+  Object.entries(st.modules).forEach(([id, m], i) => {
+    const el = document.createElement("div"); el.className = "mod";
+    const row = document.createElement("div"); row.className = "row";
+    const a = document.createElement("span"); a.textContent = MODNAMES[id] || ("Modul " + id);
+    const b = document.createElement("b"); b.textContent = m.lessons_done + " / " + m.lessons + " Lektionen";
+    row.append(a, b);
+    const bar = document.createElement("div"); bar.className = "bar";
+    const fill = document.createElement("i"); fill.style.width = pct(m.pages_done, m.pages) + "%"; bar.append(fill);
+    const sub = document.createElement("div"); sub.className = "subj";
+    const subs = Object.entries(m.subjects || {}).map(([k, v]) => k + " " + v.lessons_done + "/" + v.lessons).join(" · ");
+    const tests = (m.tests != null) ? " · Tests " + m.tests_done + "/" + m.tests : "";
+    const x = fcDate(fcVals[i], st), pe = (plan.phases.find(p => String(p.module_id) === id) || {}).end;
+    const f = x === "done" ? "fertig" : x ? "in seinem Tempo fertig am " + fmtDate(x) + (pe ? " (Plan " + fmtDate(pe) + ")" : "") : x === null ? "wird so nicht rechtzeitig fertig" : "";
+    sub.textContent = subs + tests + (f ? " · " + f : "");
+    el.append(row, bar, sub); box.append(el);
+  });
+}
+
+function renderLast(st) {
+  const ul = $("last"); ul.textContent = "";
+  (st.last_sessions || []).forEach(s => {
+    const li = document.createElement("li");
+    li.textContent = fmtDate(s.start) + " " + s.start.slice(11) + "–" + s.end + " · " + s.lesson + " (" + s.minutes + " min)";
+    ul.append(li);
+  });
+  if (!ul.children.length) { const li = document.createElement("li"); li.textContent = "Noch keine Einträge"; ul.append(li); }
+}
+
+async function load() {
+  try {
+    const [st, plan] = await Promise.all([get("status.json"), get("plan.json")]);
+    let mode = null; try { mode = await getMode(); } catch (e) {}
+    lastData = [plan, st, mode];
+    renderMode(mode); renderDay(plan, st, mode); renderPlan(st, plan); renderWeek(plan, st); renderTotal(st, plan); renderMods(st, plan); renderLast(st);
+    const age = Math.round((new Date(iso(new Date()) + "T12:00") - new Date(st.date + "T12:00")) / 864e5);   // old numbers are not "nothing done"
+    $("stale").hidden = age < 2;
+    $("stale").textContent = "Die Zahlen sind vom " + fmtDate(st.date) + " Neue kommen, sobald Robin am Laptop war.";
+    $("foot").textContent = "Lernstand aus ATPdigital vom " + fmtDate(st.generated) + " " + st.generated.slice(11,16) + " Uhr";
+  } catch (e) {
+    if (lastData) { $("stale").hidden = false; $("stale").textContent = "Gerade keine Verbindung. Du siehst den letzten geladenen Stand."; }   // keep what is on the screen
+    else { $("mode").textContent = "Daten nicht erreichbar"; $("since").textContent = "Bitte später noch einmal versuchen."; }
+  }
+}
+load(); setInterval(() => { if (!document.hidden) load(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

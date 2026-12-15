@@ -1,0 +1,88 @@
+# Sets Robin's ATPL mode from the phone (handy.html or HTTP Shortcuts -> workflow_dispatch). Keeps the repo at one commit.
+# Also appends the click to phone_log.json, so phone times are not lost with the next click.
+name: set-mode
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "studying, break, other or away"
+        required: true
+        type: choice
+        options: [studying, break, other, away]
+      at:
+        description: "time of the click (ISO, UTC), optional"
+        required: false
+        type: string
+      id:
+        description: "id of the click, optional"
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: set-mode
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write mode.json and phone_log.json
+        env:
+          MODE: ${{ inputs.mode }}
+          AT: ${{ inputs.at }}
+          ID: ${{ inputs.id }}
+        run: |
+          cat > "$RUNNER_TEMP/set.py" <<'PY'
+          import datetime as d, json, os, re, zoneinfo
+          tz = zoneinfo.ZoneInfo("Europe/Berlin")
+          mode = os.environ["MODE"]
+          assert mode in ("studying", "break", "other", "away")
+          now = d.datetime.fromtimestamp(int(os.environ["NOW"]), d.timezone.utc)
+          at, t = os.environ.get("AT", ""), now
+          try:
+              if re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z", at):
+                  c = d.datetime.fromisoformat(at[:19] + "+00:00")
+                  if d.timedelta(0) <= now - c <= d.timedelta(minutes=15):
+                      t = c
+          except ValueError:
+              pass
+          new = {"mode": mode, "since": t.astimezone(tz).isoformat(timespec="seconds"), "source": "phone"}
+          cid = os.environ.get("ID", "")
+          if re.fullmatch(r"[0-9a-f]{8,40}", cid):
+              new["id"] = cid
+          def read(f, kind, empty):
+              try:
+                  x = json.load(open(f, encoding="utf-8-sig"))
+                  return x if isinstance(x, kind) else empty
+              except (OSError, ValueError):
+                  return empty
+          def when(x):
+              try:
+                  return d.datetime.strptime(x, "%Y-%m-%dT%H:%M:%S%z")
+              except (TypeError, ValueError):
+                  return None
+          # A newer mode (laptop or a later click) stays. The click still goes into the log
+          old = when(read("mode.json", dict, {}).get("since"))
+          if not old or old <= t:
+              json.dump(new, open("mode.json", "w"))
+          log = [x for x in read("phone_log.json", list, []) if isinstance(x, dict) and when(x.get("ts")) and when(x["ts"]) > now - d.timedelta(days=7)]
+          log.append({"ts": new["since"], "mode": mode, **({"id": cid} if "id" in new else {})})
+          log.sort(key=lambda x: when(x["ts"]))
+          json.dump(log[-300:], open("phone_log.json", "w"))
+          PY
+          export NOW=$(date +%s)
+          git config user.name "MqKosmos"
+          git config user.email "MqKosmos@users.noreply.github.com"
+          # The lease: GitHub refuses the push if the laptop pushed in between. Then start again from its state
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main
+            SEEN=$(git rev-parse FETCH_HEAD)
+            git reset -q --hard "$SEEN"
+            python3 "$RUNNER_TEMP/set.py"
+            git add mode.json phone_log.json
+            git commit -q --amend -m "ATPL status"
+            if git push -q --force-with-lease=main:"$SEEN" origin HEAD:main; then exit 0; fi
+            sleep $((i * 2))
+          done
+          exit 1
